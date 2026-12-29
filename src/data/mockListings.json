@@ -1,0 +1,71 @@
+[
+  {
+    "id": "lst-1",
+    "donor_id": "user-donor-1",
+    "item": "Vegetable Biryani & Dal Makhani",
+    "quantity": 35,
+    "unit": "servings",
+    "diet": "veg",
+    "prepared_at": "2026-12-29T11:00:00Z",
+    "storage": "hot-held",
+    "pickup_by": "2026-12-29T15:00:00Z",
+    "expires_at": "2026-12-29T15:00:00Z",
+    "address": "Student Union Building, Room 102",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "status": "live",
+    "analysis": {
+      "category": "Prepared Hot Meal",
+      "tags": ["Veg", "Dairy", "Cooked rice", "Gluten"],
+      "est_servings": 35,
+      "warnings": [],
+      "ai_checked": true
+    }
+  },
+  {
+    "id": "lst-2",
+    "donor_id": "user-donor-1",
+    "item": "Assorted Sandwich Platters & Fruit Salad",
+    "quantity": 20,
+    "unit": "boxes",
+    "diet": "veg",
+    "prepared_at": "2026-12-29T12:30:00Z",
+    "storage": "refrigerated",
+    "pickup_by": "2026-12-29T16:30:00Z",
+    "expires_at": "2026-12-29T16:30:00Z",
+    "address": "Science Hall Atrium",
+    "lat": 37.7792,
+    "lng": -122.4150,
+    "status": "claimed",
+    "analysis": {
+      "category": "Cold Buffet Items",
+      "tags": ["Veg", "Dairy", "Nuts"],
+      "est_servings": 20,
+      "warnings": ["Refrigerated item — verify cold chain."],
+      "ai_checked": true
+    }
+  },
+  {
+    "id": "lst-3",
+    "donor_id": "user-donor-strike2",
+    "item": "Grilled Chicken Wraps & Pasta",
+    "quantity": 50,
+    "unit": "portions",
+    "diet": "non-veg",
+    "prepared_at": "2026-12-29T09:00:00Z",
+    "storage": "room-temp",
+    "pickup_by": "2026-12-29T14:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "address": "Grand Banquet Hall, Gate 4",
+    "lat": 37.7690,
+    "lng": -122.4460,
+    "status": "collected",
+    "analysis": {
+      "category": "Hot-Held Meat Dish",
+      "tags": ["Non-veg", "Dairy", "Gluten"],
+      "est_servings": 50,
+      "warnings": ["Room temperature storage limit exceeded."],
+      "ai_checked": true
+    }
+  }
+]

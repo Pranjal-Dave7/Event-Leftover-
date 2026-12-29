@@ -1,0 +1,57 @@
+[
+  {
+    "id": "user-donor-1",
+    "email": "donor@campus.edu",
+    "role": "donor",
+    "name": "Prof. Alan Vance",
+    "organization": "University Dining Hall",
+    "phone": "+1 555-0192",
+    "verification_status": "approved",
+    "strike_count": 0,
+    "is_suspended": false
+  },
+  {
+    "id": "user-donor-strike2",
+    "email": "shady.caterer@events.com",
+    "role": "donor",
+    "name": "Bob Caterer",
+    "organization": "Grand Plaza Banquets",
+    "phone": "+1 555-9988",
+    "verification_status": "approved",
+    "strike_count": 2,
+    "is_suspended": false
+  },
+  {
+    "id": "user-ngo-verified",
+    "email": "ngo@hope.org",
+    "role": "ngo",
+    "name": "Sarah Jenkins",
+    "organization": "Hope Food Bank",
+    "phone": "+1 555-0144",
+    "verification_status": "approved",
+    "strike_count": 0,
+    "is_suspended": false
+  },
+  {
+    "id": "user-ngo-pending",
+    "email": "newngo@community.org",
+    "role": "ngo",
+    "name": "Marcus Aurelius",
+    "organization": "Community Relief Org",
+    "phone": "+1 555-7766",
+    "verification_status": "pending",
+    "strike_count": 0,
+    "is_suspended": false
+  },
+  {
+    "id": "user-admin-1",
+    "email": "admin@connector.org",
+    "role": "admin",
+    "name": "System Admin",
+    "organization": "Platform Oversight",
+    "phone": "+1 555-0000",
+    "verification_status": "approved",
+    "strike_count": 0,
+    "is_suspended": false
+  }
+]

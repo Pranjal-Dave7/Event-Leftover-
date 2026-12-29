@@ -1,0 +1,17 @@
+[
+  {
+    "id": "claim-2",
+    "listing_id": "lst-2",
+    "ngo_id": "user-ngo-verified",
+    "pickup_name": "David Miller",
+    "pickup_phone": "+1 555-4321",
+    "status": "claimed",
+    "claimed_at": "2026-12-29T12:45:00Z",
+    "collected_at": null,
+    "otp": {
+      "code": "4892",
+      "failed_attempts": 0,
+      "locked_until": null
+    }
+  }
+]
