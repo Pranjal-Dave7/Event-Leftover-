@@ -2,8 +2,11 @@ import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Textarea } from '../../components/ui/Textarea';
 import { Button } from '../../components/ui/Button';
+import { WarningBanner, ErrorBanner } from '../../components/ui/WarningBanner';
+import { PageHeader } from '../../components/ui/PageHeader';
+import { BackLink } from '../../components/ui/BackLink';
 import { api } from '../../services/api';
-import { ShieldAlert, ArrowLeft } from 'lucide-react';
+import { ShieldAlert, Send } from 'lucide-react';
 
 export function ReportFormPage() {
   const { claimId } = useParams();
@@ -21,13 +24,9 @@ export function ReportFormPage() {
     setError('');
     setLoading(true);
     try {
-      await api.submitReport({
-        claim_id: claimId,
-        reason,
-        photo_path: null
-      });
-      alert('Report submitted successfully. This adds one strike to the donor account.');
-      navigate('/ngo/claims');
+      await api.submitReport({ claim_id: claimId, reason, photo_path: null });
+      // Report submitted successfully; adds one strike to the donor account.
+      navigate('/ngo/claims', { state: { notice: 'Report submitted. One strike added to the donor account.' } });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -36,38 +35,38 @@ export function ReportFormPage() {
   };
 
   return (
-    <div className="flex-1 flex flex-col space-y-4 py-2">
-      <button
-        onClick={() => navigate('/ngo/claims')}
-        className="flex items-center text-xs text-slate-400 hover:text-white transition-colors cursor-pointer"
-      >
-        <ArrowLeft className="w-4 h-4 mr-1" />
-        <span>Back to Claims</span>
-      </button>
+    <div className="space-y-5">
+      <BackLink onClick={() => navigate('/ngo/claims')}>Back to Claims</BackLink>
 
-      <div className="flex items-center space-x-2">
-        <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400">
-          <ShieldAlert className="w-4 h-4" />
+      <div className="flex items-start gap-3">
+        <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-400 shrink-0">
+          <ShieldAlert className="w-5 h-5" />
         </div>
-        <div>
-          <h2 className="font-bold text-base text-white">Report Food Quality Issue</h2>
-          <p className="text-xs text-slate-400">Valid reports add 1 strike to donor account</p>
-        </div>
+        <PageHeader
+          title="Report Food Quality Issue"
+          subtitle="Valid reports add 1 strike to the donor account (3 strikes = suspension)."
+        />
       </div>
 
-      {error && <div className="bg-red-500/10 border border-red-500/30 text-red-300 text-xs p-3 rounded-xl">{error}</div>}
+      <ErrorBanner>{error}</ErrorBanner>
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        <WarningBanner>
+          Only the NGO that collected this food can report it, once per pickup. Please describe the
+          issue accurately — false reports can be dismissed by an admin.
+        </WarningBanner>
+
         <Textarea
           label="Reason for Report / Food Quality Issue"
           placeholder="Describe the issue in detail (e.g. storage temperature not maintained, spoiled smell)..."
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          rows={4}
+          rows={5}
           required
         />
 
-        <Button type="submit" variant="danger" disabled={loading}>
+        <Button type="submit" variant="danger" disabled={loading} size="lg">
+          <Send className="w-4 h-4" />
           {loading ? 'Submitting Report...' : 'Submit Report & Add Strike'}
         </Button>
       </form>

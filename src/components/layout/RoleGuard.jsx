@@ -1,5 +1,6 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
 import { useAppState } from '../../context/AppStateContext';
 
 export function RoleGuard({ allowedRoles, children }) {
@@ -7,7 +8,8 @@ export function RoleGuard({ allowedRoles, children }) {
 
   if (loading) {
     return (
-      <div className="flex-1 flex items-center justify-center p-8 text-slate-400 text-sm">
+      <div className="flex items-center justify-center gap-2 py-16 text-slate-400 text-xs font-medium">
+        <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
         Loading session...
       </div>
     );

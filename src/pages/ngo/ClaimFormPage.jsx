@@ -3,7 +3,9 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ClaimForm } from '../../components/claims/ClaimForm';
 import { api } from '../../services/api';
 import { useAppState } from '../../context/AppStateContext';
-import { ArrowLeft } from 'lucide-react';
+import { PageHeader } from '../../components/ui/PageHeader';
+import { ErrorBanner } from '../../components/ui/WarningBanner';
+import { BackLink } from '../../components/ui/BackLink';
 
 export function ClaimFormPage() {
   const { id } = useParams();
@@ -27,21 +29,16 @@ export function ClaimFormPage() {
   };
 
   return (
-    <div className="flex-1 flex flex-col space-y-4 py-2">
-      <button
-        onClick={() => navigate(`/ngo/listing/${id}`)}
-        className="flex items-center text-xs text-slate-400 hover:text-white transition-colors cursor-pointer"
-      >
-        <ArrowLeft className="w-4 h-4 mr-1" />
-        <span>Back to Listing</span>
-      </button>
+    <div className="space-y-5">
+      <BackLink onClick={() => navigate(`/ngo/listing/${id}`)}>Back to Listing</BackLink>
 
-      <div>
-        <h2 className="font-bold text-base text-white">Claim Surplus Food</h2>
-        <p className="text-xs text-slate-400">Enter pickup volunteer details</p>
-      </div>
+      <PageHeader
+        eyebrow="Claim pickup"
+        title="Claim Surplus Food"
+        subtitle="Enter the pickup volunteer's details to lock this listing and get your OTP."
+      />
 
-      {error && <div className="bg-red-500/10 border border-red-500/30 text-red-300 text-xs p-3 rounded-xl">{error}</div>}
+      <ErrorBanner>{error}</ErrorBanner>
 
       <ClaimForm onSubmit={handleClaimSubmit} loading={loading} />
     </div>

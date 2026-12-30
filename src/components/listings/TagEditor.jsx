@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { COMMON_TAGS } from '../../utils/constants';
-import { Tag, Plus, X } from 'lucide-react';
+import { Tag, Plus, X, Check } from 'lucide-react';
 
 export function TagEditor({ tags, onChange }) {
   const [customTag, setCustomTag] = useState('');
@@ -23,16 +23,18 @@ export function TagEditor({ tags, onChange }) {
   };
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <label className="text-xs font-medium text-slate-300 flex items-center space-x-1.5">
+    <div className="space-y-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
           <Tag className="w-3.5 h-3.5 text-emerald-400" />
-          <span>AI Suggested Tags (Confirm & Edit)</span>
-        </label>
-        <span className="text-[10px] text-amber-400/90 font-medium">AI suggested, confirm with donor</span>
+          Confirm & edit tags
+        </span>
+        <span className="text-[10px] font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+          AI suggested · confirm with donor
+        </span>
       </div>
 
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {COMMON_TAGS.map((tag) => {
           const isSelected = tags.includes(tag);
           return (
@@ -40,13 +42,15 @@ export function TagEditor({ tags, onChange }) {
               key={tag}
               type="button"
               onClick={() => toggleTag(tag)}
-              className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              aria-pressed={isSelected}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'bg-slate-900 text-slate-400 border border-slate-800 hover:border-slate-700'
+                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-canvas/70 text-slate-400 border border-hairline hover:border-slate-600 hover:text-slate-200'
               }`}
             >
-              {tag} {isSelected && '✓'}
+              {isSelected && <Check className="w-3 h-3" />}
+              {tag}
             </button>
           );
         })}
@@ -55,30 +59,36 @@ export function TagEditor({ tags, onChange }) {
           .map((custom) => (
             <span
               key={custom}
-              className="inline-flex items-center space-x-1 px-3 py-1 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40"
             >
+              <Check className="w-3 h-3" />
               <span>{custom}</span>
-              <button type="button" onClick={() => onChange(tags.filter((t) => t !== custom))}>
-                <X className="w-3 h-3 text-emerald-400 hover:text-white" />
+              <button
+                type="button"
+                onClick={() => onChange(tags.filter((t) => t !== custom))}
+                aria-label={`Remove ${custom}`}
+                className="ml-0.5 text-emerald-400 hover:text-ink cursor-pointer"
+              >
+                <X className="w-3 h-3" />
               </button>
             </span>
           ))}
       </div>
 
-      <form onSubmit={addCustomTag} className="flex space-x-2 pt-1">
+      <form onSubmit={addCustomTag} className="flex gap-2 pt-1">
         <input
           type="text"
-          placeholder="Add custom tag..."
+          placeholder="Add a custom tag..."
           value={customTag}
           onChange={(e) => setCustomTag(e.target.value)}
-          className="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          className="flex-1 bg-canvas/80 border border-hairline rounded-xl px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-emerald-400/70 focus:outline-none"
         />
         <button
           type="submit"
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl text-xs font-medium flex items-center space-x-1 transition-colors cursor-pointer"
+          className="bg-surface-2 hover:bg-[#1d2c3e] border border-hairline text-slate-200 px-3 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
-          <span>Add</span>
+          Add
         </button>
       </form>
     </div>

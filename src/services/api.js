@@ -18,6 +18,17 @@ const STORAGE_KEYS = {
   REPORTS: 'leftover_reports_v1'
 };
 
+// Fixtures are anchored to this timestamp; shift them to the first visit so
+// demo countdowns and pickup windows are always fresh.
+const FIXTURE_EPOCH = Date.parse('2026-12-29T12:00:00Z');
+const fixtureOffset = Date.now() - FIXTURE_EPOCH;
+
+function shiftDate(value) {
+  if (!value) return value;
+  const time = Date.parse(value);
+  return Number.isNaN(time) ? value : new Date(time + fixtureOffset).toISOString();
+}
+
 function initStorage() {
   if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
     localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(initialUsers));
@@ -27,13 +38,28 @@ function initStorage() {
     localStorage.setItem(STORAGE_KEYS.SESSION_USER, JSON.stringify(initialUsers[0]));
   }
   if (!localStorage.getItem(STORAGE_KEYS.LISTINGS)) {
-    localStorage.setItem(STORAGE_KEYS.LISTINGS, JSON.stringify(initialListings));
+    const seeded = initialListings.map((l) => ({
+      ...l,
+      prepared_at: shiftDate(l.prepared_at),
+      pickup_by: shiftDate(l.pickup_by),
+      expires_at: shiftDate(l.expires_at)
+    }));
+    localStorage.setItem(STORAGE_KEYS.LISTINGS, JSON.stringify(seeded));
   }
   if (!localStorage.getItem(STORAGE_KEYS.CLAIMS)) {
-    localStorage.setItem(STORAGE_KEYS.CLAIMS, JSON.stringify(initialClaims));
+    const seeded = initialClaims.map((c) => ({
+      ...c,
+      claimed_at: shiftDate(c.claimed_at),
+      collected_at: shiftDate(c.collected_at)
+    }));
+    localStorage.setItem(STORAGE_KEYS.CLAIMS, JSON.stringify(seeded));
   }
   if (!localStorage.getItem(STORAGE_KEYS.REPORTS)) {
-    localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(initialReports));
+    const seeded = initialReports.map((r) => ({
+      ...r,
+      created_at: shiftDate(r.created_at)
+    }));
+    localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(seeded));
   }
 }
 

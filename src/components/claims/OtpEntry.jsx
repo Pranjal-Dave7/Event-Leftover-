@@ -12,29 +12,41 @@ export function OtpEntry({ onVerify, loading }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 bg-slate-950/40 border border-slate-800 rounded-2xl p-4">
-      <div className="flex items-center space-x-2 text-emerald-400">
-        <KeyRound className="w-5 h-5" />
-        <h4 className="font-semibold text-sm text-white">Donor Handover Verification</h4>
+    <form
+      onSubmit={handleSubmit}
+      className="surface-panel rounded-2xl p-5 space-y-4 border-emerald-500/20"
+    >
+      <div className="flex items-center gap-2.5">
+        <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+          <KeyRound className="w-4 h-4" />
+        </div>
+        <div>
+          <h4 className="font-bold text-sm text-ink">Donor Handover Verification</h4>
+          <p className="text-[11px] text-slate-400">Confirm the 4-digit OTP from the pickup volunteer</p>
+        </div>
       </div>
-      <p className="text-xs text-slate-400">
-        Enter the 4-digit OTP provided by the pickup volunteer to confirm successful collection. (5 incorrect attempts lock entry for 15 minutes).
-      </p>
 
-      <div className="flex justify-center my-2">
+      <div className="flex justify-center py-1">
         <input
           type="text"
+          inputMode="numeric"
+          autoComplete="one-time-code"
           maxLength={4}
-          placeholder="••••"
+          placeholder="0000"
+          aria-label="4-digit pickup OTP"
           value={otp}
           onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-          className="w-36 text-center tracking-[1em] text-2xl font-mono bg-slate-900 border border-slate-700 rounded-xl py-3 text-emerald-400 focus:outline-none focus:border-emerald-500 placeholder:tracking-normal placeholder:text-slate-600"
+          className="w-44 text-center tracking-[0.45em] text-3xl font-extrabold tabular bg-canvas border border-hairline rounded-xl py-3.5 pl-3 text-emerald-300 focus:border-emerald-400/70 focus:outline-none placeholder:text-slate-500"
           required
         />
       </div>
 
+      <p className="text-[11px] text-slate-500 text-center">
+        5 incorrect attempts lock entry for 15 minutes.
+      </p>
+
       <Button type="submit" disabled={loading || otp.length !== 4}>
-        <ShieldCheck className="w-4 h-4 mr-1.5" />
+        <ShieldCheck className="w-4 h-4" />
         {loading ? 'Verifying OTP...' : 'Confirm Collection'}
       </Button>
     </form>

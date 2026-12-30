@@ -1,76 +1,91 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useAppState } from '../../context/AppStateContext';
 import { api } from '../../services/api';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { EmptyState } from '../../components/ui/EmptyState';
-import { ShieldAlert, RefreshCw } from 'lucide-react';
+import { PageHeader } from '../../components/ui/PageHeader';
+import { ErrorBanner } from '../../components/ui/WarningBanner';
+import { ShieldAlert, RefreshCw, ShieldCheck } from 'lucide-react';
 
 export function AdminReportsPage() {
   const { snapshot, refreshData } = useAppState();
+  const [error, setError] = useState('');
 
   const reports = (snapshot.reports || []).filter((r) => r.status === 'pending');
   const users = snapshot.users || [];
-
-  const handleDismiss = async (reportId) => {
-    try {
-      await api.dismissReport(reportId);
-      await refreshData();
-    } catch (err) {
-      alert(err.message);
-    }
-  };
-
-  const handleRestore = async (userId) => {
-    try {
-      await api.restoreAccount(userId);
-      await refreshData();
-    } catch (err) {
-      alert(err.message);
-    }
-  };
-
   const suspendedDonors = users.filter((u) => u.is_suspended);
 
+  const runAction = async (fn) => {
+    setError('');
+    try {
+      await fn();
+      await refreshData();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
   return (
-    <div className="flex-1 flex flex-col space-y-6 py-2">
-      <div className="space-y-4">
-        <div>
-          <h2 className="font-bold text-base text-white">Pending Reports & Strikes</h2>
-          <p className="text-xs text-slate-400">Review quality reports and dismiss false claims</p>
+    <div className="space-y-7">
+      <PageHeader
+        eyebrow="Admin console"
+        title="Reports & Strikes"
+        subtitle="Review quality reports, dismiss false claims, and manage suspended donors."
+      />
+
+      <ErrorBanner>{error}</ErrorBanner>
+
+      <section className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-bold text-ink">Pending Reports</h3>
+          <Badge variant={reports.length ? 'danger' : 'default'}>{reports.length} pending</Badge>
         </div>
 
         {reports.length === 0 ? (
           <EmptyState
             title="No pending reports"
             description="All pickup food quality reports have been reviewed."
+            icon={ShieldCheck}
           />
         ) : (
           <div className="space-y-3">
             {reports.map((rep) => {
               const donor = users.find((u) => u.id === rep.donor_id);
               return (
-                <Card key={rep.id} className="space-y-3 border-red-500/30">
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center space-x-2">
-                      <ShieldAlert className="w-4 h-4 text-red-400 shrink-0" />
+                <Card key={rep.id} className="space-y-3 border-red-500/25">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 shrink-0">
+                        <ShieldAlert className="w-4 h-4" />
+                      </div>
                       <div>
-                        <h3 className="font-semibold text-sm text-white">Donor: {donor?.name || 'Unknown'}</h3>
+                        <h4 className="font-bold text-sm text-ink">
+                          Donor: {donor?.name || 'Unknown'}
+                        </h4>
                         <p className="text-[11px] text-slate-400">{donor?.organization}</p>
                       </div>
                     </div>
-                    <Badge variant="danger">Strike Added</Badge>
+                    <Badge variant="danger">Strike added</Badge>
                   </div>
 
-                  <p className="text-xs text-slate-300 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
-                    "{rep.reason}"
+                  <p className="text-xs text-slate-300 bg-canvas/70 border border-hairline p-3 rounded-xl italic leading-relaxed">
+                    &ldquo;{rep.reason}&rdquo;
                   </p>
 
-                  <div className="flex items-center justify-between text-xs pt-1">
-                    <span className="text-slate-400">Current Strikes: <strong className="text-red-400">{donor?.strike_count || 0}</strong></span>
-                    <Button variant="outline" onClick={() => handleDismiss(rep.id)} className="text-xs py-1.5 px-3 w-auto text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10">
-                      Dismiss Report & Remove Strike
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs text-slate-400">
+                      Current strikes:{' '}
+                      <strong className="text-red-400 tabular">{donor?.strike_count || 0} / 3</strong>
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => runAction(() => api.dismissReport(rep.id))}
+                      className="text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/10"
+                    >
+                      Dismiss &amp; Remove Strike
                     </Button>
                   </div>
                 </Card>
@@ -78,43 +93,51 @@ export function AdminReportsPage() {
             })}
           </div>
         )}
-      </div>
+      </section>
 
-      <div className="space-y-4 pt-4 border-t border-slate-800">
-        <div>
-          <h2 className="font-bold text-base text-white">Suspended Accounts (3 Strikes)</h2>
-          <p className="text-xs text-slate-400">Manage accounts suspended due to safety strikes</p>
+      <section className="space-y-3 pt-5 border-t border-hairline">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-bold text-ink">Suspended Accounts</h3>
+          <Badge variant={suspendedDonors.length ? 'warning' : 'default'}>
+            {suspendedDonors.length} suspended
+          </Badge>
         </div>
 
         {suspendedDonors.length === 0 ? (
           <EmptyState
             title="No suspended accounts"
             description="All donor accounts are in good standing."
+            icon={ShieldCheck}
           />
         ) : (
           <div className="space-y-3">
             {suspendedDonors.map((d) => (
-              <Card key={d.id} className="space-y-3 border-amber-500/30">
-                <div className="flex items-start justify-between">
+              <Card key={d.id} className="space-y-3 border-amber-500/25">
+                <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="font-semibold text-sm text-white">{d.name}</h3>
+                    <h4 className="font-bold text-sm text-ink">{d.name}</h4>
                     <p className="text-xs text-slate-400">{d.organization}</p>
                   </div>
-                  <Badge variant="danger">Suspended</Badge>
+                  <Badge variant="danger" dot>Suspended</Badge>
                 </div>
 
-                <div className="flex items-center justify-between text-xs pt-1">
-                  <span className="text-slate-400">Strikes: <strong className="text-red-400">{d.strike_count}</strong></span>
-                  <Button onClick={() => handleRestore(d.id)} className="text-xs py-1.5 px-3 w-auto bg-emerald-600 hover:bg-emerald-500">
-                    <RefreshCw className="w-3.5 h-3.5 mr-1" />
-                    <span>Restore Account</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs text-slate-400">
+                    Strikes: <strong className="text-red-400 tabular">{d.strike_count} / 3</strong>
+                  </span>
+                  <Button
+                    size="sm"
+                    onClick={() => runAction(() => api.restoreAccount(d.id))}
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    Restore Account
                   </Button>
                 </div>
               </Card>
             ))}
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

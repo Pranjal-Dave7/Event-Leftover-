@@ -1,125 +1,76 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
-import { useAppState } from "../../context/AppStateContext";
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import { useAppState } from '../../context/AppStateContext';
 import {
   Home,
   PlusCircle,
   LayoutList,
-  Map,
+  ClipboardList,
   ShieldCheck,
   User,
-  LogIn,
-} from "lucide-react";
+  LogIn
+} from 'lucide-react';
+
+const itemClass = ({ isActive }) =>
+  `relative flex flex-col items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all ${
+    isActive
+      ? 'text-emerald-300 bg-emerald-500/10'
+      : 'text-slate-400 hover:text-slate-200'
+  }`;
+
+function NavItem({ to, icon: Icon, label, end = false }) {
+  return (
+    <NavLink to={to} end={end} className={itemClass}>
+      {({ isActive }) => (
+        <>
+          {isActive && (
+            <span className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-emerald-400" />
+          )}
+          <Icon className="w-5 h-5" />
+          <span>{label}</span>
+        </>
+      )}
+    </NavLink>
+  );
+}
 
 export function BottomNav() {
   const { currentUser } = useAppState();
 
-  if (!currentUser) {
-    return (
-      <nav className="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 p-3 flex justify-around items-center z-30 md:hidden">
-        <NavLink
-          to="/"
-          className={({ isActive }) =>
-            `flex flex-col items-center text-xs ${isActive ? "text-emerald-400 font-medium" : "text-slate-400 hover:text-slate-200"}`
-          }
-        >
-          <Home className="w-5 h-5 mb-1" />
-          <span>Home</span>
-        </NavLink>
-        <NavLink
-          to="/login"
-          className={({ isActive }) =>
-            `flex flex-col items-center text-xs ${isActive ? "text-emerald-400 font-medium" : "text-slate-400 hover:text-slate-200"}`
-          }
-        >
-          <LogIn className="w-5 h-5 mb-1" />
-          <span>Login</span>
-        </NavLink>
-      </nav>
-    );
-  }
-
-  const role = currentUser.role;
-
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-slate-900 border-t border-slate-800 px-2 py-2 flex justify-around items-center z-30 md:hidden">
-      {role === "donor" && (
+    <nav
+      className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-canvas/90 backdrop-blur-xl border-t border-hairline px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around z-30 md:hidden"
+      aria-label="Mobile navigation"
+    >
+      {!currentUser && (
         <>
-          <NavLink
-            to="/donor/dashboard"
-            className={({ isActive }) =>
-              `flex flex-col items-center text-[11px] ${isActive ? "text-emerald-400 font-medium" : "text-slate-400 hover:text-slate-200"}`
-            }
-          >
-            <LayoutList className="w-5 h-5 mb-0.5" />
-            <span>Dashboard</span>
-          </NavLink>
-          <NavLink
-            to="/donor/new"
-            className={({ isActive }) =>
-              `flex flex-col items-center text-[11px] ${isActive ? "text-emerald-400 font-medium" : "text-slate-400 hover:text-slate-200"}`
-            }
-          >
-            <PlusCircle className="w-5 h-5 mb-0.5" />
-            <span>Post Surplus</span>
-          </NavLink>
+          <NavItem to="/" icon={Home} label="Home" end />
+          <NavItem to="/login" icon={LogIn} label="Login" />
         </>
       )}
 
-      {role === "ngo" && (
+      {currentUser?.role === 'donor' && (
         <>
-          <NavLink
-            to="/ngo/feed"
-            className={({ isActive }) =>
-              `flex flex-col items-center text-[11px] ${isActive ? "text-emerald-400 font-medium" : "text-slate-400 hover:text-slate-200"}`
-            }
-          >
-            <LayoutList className="w-5 h-5 mb-0.5" />
-            <span>Feed & Map</span>
-          </NavLink>
-          <NavLink
-            to="/ngo/claims"
-            className={({ isActive }) =>
-              `flex flex-col items-center text-[11px] ${isActive ? "text-emerald-400 font-medium" : "text-slate-400 hover:text-slate-200"}`
-            }
-          >
-            <span>My Claims</span>
-          </NavLink>
+          <NavItem to="/donor/dashboard" icon={LayoutList} label="Dashboard" />
+          <NavItem to="/donor/new" icon={PlusCircle} label="Post Surplus" />
         </>
       )}
 
-      {role === "admin" && (
+      {currentUser?.role === 'ngo' && (
         <>
-          <NavLink
-            to="/admin/approvals"
-            className={({ isActive }) =>
-              `flex flex-col items-center text-[11px] ${isActive ? "text-emerald-400 font-medium" : "text-slate-400 hover:text-slate-200"}`
-            }
-          >
-            <ShieldCheck className="w-5 h-5 mb-0.5" />
-            <span>Approvals</span>
-          </NavLink>
-          <NavLink
-            to="/admin/reports"
-            className={({ isActive }) =>
-              `flex flex-col items-center text-[11px] ${isActive ? "text-emerald-400 font-medium" : "text-slate-400 hover:text-slate-200"}`
-            }
-          >
-            <LayoutList className="w-5 h-5 mb-0.5" />
-            <span>Reports & Strikes</span>
-          </NavLink>
+          <NavItem to="/ngo/feed" icon={LayoutList} label="Feed & Map" />
+          <NavItem to="/ngo/claims" icon={ClipboardList} label="My Claims" />
         </>
       )}
 
-      <NavLink
-        to="/profile"
-        className={({ isActive }) =>
-          `flex flex-col items-center text-[11px] ${isActive ? "text-emerald-400 font-medium" : "text-slate-400 hover:text-slate-200"}`
-        }
-      >
-        <User className="w-5 h-5 mb-0.5" />
-        <span>Profile</span>
-      </NavLink>
+      {currentUser?.role === 'admin' && (
+        <>
+          <NavItem to="/admin/approvals" icon={ShieldCheck} label="Approvals" />
+          <NavItem to="/admin/reports" icon={LayoutList} label="Reports" />
+        </>
+      )}
+
+      {currentUser && <NavItem to="/profile" icon={User} label="Profile" />}
     </nav>
   );
 }

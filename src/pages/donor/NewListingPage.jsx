@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { ListingForm } from '../../components/listings/ListingForm';
 import { analyzeListing, evaluateSafetyRules } from '../../services/aiAnalysis';
 import { useAppState } from '../../context/AppStateContext';
+import { PageHeader } from '../../components/ui/PageHeader';
+import { ErrorBanner } from '../../components/ui/WarningBanner';
+import { ShieldAlert } from 'lucide-react';
 
 export function NewListingPage() {
   const navigate = useNavigate();
@@ -12,9 +15,14 @@ export function NewListingPage() {
 
   if (currentUser?.is_suspended) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center text-center p-4">
-        <h2 className="text-base font-bold text-red-400 mb-1">Account Suspended</h2>
-        <p className="text-xs text-slate-400">Suspended accounts cannot post new surplus listings.</p>
+      <div className="surface-panel rounded-2xl p-8 flex flex-col items-center justify-center text-center border-red-500/25">
+        <div className="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/25 flex items-center justify-center text-red-400 mb-4">
+          <ShieldAlert className="w-6 h-6" />
+        </div>
+        <h2 className="text-base font-extrabold text-red-300 mb-1">Account Suspended</h2>
+        <p className="text-xs text-slate-400 max-w-xs">
+          Suspended accounts cannot post new surplus listings. Contact an admin for review.
+        </p>
       </div>
     );
   }
@@ -23,13 +31,11 @@ export function NewListingPage() {
     setError('');
     setLoading(true);
     try {
-      // 1. Evaluate safety rules
       const safetyResult = evaluateSafetyRules(draft);
       if (!safetyResult.allowed) {
         throw new Error(safetyResult.blockReason);
       }
 
-      // 2. Call Gemini AI analysis with timeout fallback
       let analysisResult;
       try {
         analysisResult = await Promise.race([
@@ -37,7 +43,6 @@ export function NewListingPage() {
           new Promise((_, reject) => setTimeout(() => reject(new Error('AI timeout')), 8000))
         ]);
       } catch (err) {
-        // A5 fallback
         analysisResult = {
           category: 'Prepared Food',
           tags: [draft.diet === 'veg' ? 'Veg' : 'Non-veg'],
@@ -47,7 +52,6 @@ export function NewListingPage() {
         };
       }
 
-      // Pass draft, analysis, and effective expiry via router state to AI Review page
       navigate('/donor/ai-review', {
         state: {
           draft,
@@ -64,15 +68,19 @@ export function NewListingPage() {
   };
 
   return (
-    <div className="flex-1 flex flex-col space-y-4 py-2">
-      <div>
-        <h2 className="font-bold text-base text-white">Post Surplus Food</h2>
-        <p className="text-xs text-slate-400">Fill in details in under 30 seconds</p>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        eyebrow="Donor workspace"
+        title="Post Surplus Food"
+        subtitle="Fill in the details in under 30 seconds — we'll check freshness rules automatically."
+      />
 
-      {error && <div className="bg-red-500/10 border border-red-500/30 text-red-300 text-xs p-3 rounded-xl">{error}</div>}
+      <ErrorBanner>{error}</ErrorBanner>
 
-      <ListingForm onSubmit={handleFormSubmit} submitButtonText={loading ? 'Analyzing with Gemini & Rules...' : 'Run AI & Safety Check'} />
+      <ListingForm
+        onSubmit={handleFormSubmit}
+        submitButtonText={loading ? 'Analyzing with Gemini & Rules...' : 'Run AI & Safety Check'}
+      />
     </div>
   );
 }

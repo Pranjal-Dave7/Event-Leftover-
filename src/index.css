@@ -1,15 +1,223 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #080d14;
+  --color-surface: #0f1823;
+  --color-surface-2: #162231;
+  --color-hairline: #223144;
+  --color-ink: #f8fafc;
+}
+
+/* Light palette — overrides the dark @theme tokens above. */
+html[data-theme="light"] {
+  --color-canvas: #f3f7fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef3f8;
+  --color-hairline: #d8e2ec;
+  --color-ink: #0f1d2b;
+
+  --color-slate-100: #0f1d2b;
+  --color-slate-200: #1e2f40;
+  --color-slate-300: #334658;
+  --color-slate-400: #586b7e;
+  --color-slate-500: #6b7c8f;
+  --color-slate-600: #475569;
+
+  /* -100/-200 slots carry readable foreground text on tinted washes */
+  --color-emerald-100: #064e3b;
+  --color-emerald-200: #065f46;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #047857;
+  --color-emerald-500: #047857;
+  --color-emerald-600: #065f46;
+  --color-teal-400: #0f766e;
+
+  --color-amber-100: #78350f;
+  --color-amber-200: #92400e;
+  --color-amber-300: #b45309;
+  --color-amber-400: #d97706;
+  --color-amber-500: #f59e0b;
+
+  --color-red-100: #7f1d1d;
+  --color-red-200: #991b1b;
+  --color-red-300: #b91c1c;
+  --color-red-400: #dc2626;
+  --color-red-500: #dc2626;
+  --color-red-600: #b91c1c;
+
+  --color-sky-100: #0c4a6e;
+  --color-sky-200: #075985;
+  --color-sky-300: #0369a1;
+  --color-sky-400: #0284c7;
+  --color-sky-500: #0ea5e9;
+}
+
 @layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
   body {
-    @apply bg-slate-950 text-slate-100 font-sans;
+    @apply bg-canvas text-slate-100 font-sans;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.10), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 90% 100%, rgba(56, 189, 248, 0.05), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  html[data-theme="light"] body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.08), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 90% 100%, rgba(14, 165, 233, 0.05), transparent 70%);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #223144;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #30445c;
+  }
+
+  html[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: #c4d2df;
+  }
+  html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+    background: #a7b9c9;
   }
 }
 
-/* Leaflet map container height fix for mobile */
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .surface-panel {
+    @apply bg-surface/95 border border-hairline shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset,0_12px_32px_-16px_rgba(0,0,0,0.7)];
+  }
+
+  html[data-theme="light"] .surface-panel {
+    box-shadow: 0 1px 2px rgba(15, 29, 43, 0.04), 0 10px 28px -18px rgba(15, 29, 43, 0.18);
+  }
+
+  .hero-glow {
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.18), transparent 62%),
+      linear-gradient(180deg, rgba(16, 185, 129, 0.04), transparent 70%);
+  }
+
+  html[data-theme="light"] .hero-glow {
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14), transparent 62%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.4));
+  }
+
+  .animate-rise {
+    animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Leaflet map container height fix and theme polish */
 .leaflet-container {
   width: 100%;
   height: 100%;
   border-radius: 0.75rem;
   z-index: 10;
+  font-family: inherit;
+  background: #0d1620;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #101924;
+  color: #e2e8f0;
+  border: 1px solid #223144;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+}
+
+.leaflet-popup-content p {
+  margin: 0.15rem 0;
+}
+
+.leaflet-bar {
+  border: 1px solid #223144 !important;
+  box-shadow: none !important;
+}
+
+.leaflet-bar a {
+  background: #101924 !important;
+  color: #cbd5e1 !important;
+  border-bottom-color: #223144 !important;
+}
+
+.leaflet-bar a:hover {
+  background: #162231 !important;
+  color: #34d399 !important;
+}
+
+html[data-theme="light"] .leaflet-container {
+  background: #e8eef3;
+}
+
+html[data-theme="light"] .leaflet-popup-content-wrapper,
+html[data-theme="light"] .leaflet-popup-tip {
+  background: #ffffff;
+  color: #0f1d2b;
+  border: 1px solid #d8e2ec;
+  box-shadow: 0 12px 28px rgba(15, 29, 43, 0.18);
+}
+
+html[data-theme="light"] .leaflet-bar {
+  border: 1px solid #d8e2ec !important;
+}
+
+html[data-theme="light"] .leaflet-bar a {
+  background: #ffffff !important;
+  color: #334658 !important;
+  border-bottom-color: #d8e2ec !important;
+}
+
+html[data-theme="light"] .leaflet-bar a:hover {
+  background: #eef3f8 !important;
+  color: #047857 !important;
 }
