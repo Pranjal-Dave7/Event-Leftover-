@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
-import { Input } from '../ui/Input';
-import { Button } from '../ui/Button';
+import React, { useState } from "react";
+import { Input } from "../ui/Input";
+import { Button } from "../ui/Button";
 
 export function ClaimForm({ onSubmit, loading }) {
   const [form, setForm] = useState({
-    pickup_name: 'David Miller',
-    pickup_phone: '+1 555-4321'
+    pickup_name: "Rahul Verma",
+    pickup_phone: "91 98765 00000",
   });
 
   const handleSubmit = (e) => {
@@ -16,7 +16,9 @@ export function ClaimForm({ onSubmit, loading }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 text-xs text-slate-300">
-        Claiming this surplus locks the listing instantly for your organization and generates a 4-digit pickup OTP. Please provide the details of the volunteer designated for collection.
+        Claiming this surplus locks the listing instantly for your organization
+        and generates a 4-digit pickup OTP. Please provide the details of the
+        volunteer designated for collection.
       </div>
 
       <Input
@@ -34,7 +36,7 @@ export function ClaimForm({ onSubmit, loading }) {
       />
 
       <Button type="submit" disabled={loading} className="mt-2">
-        {loading ? 'Processing Claim...' : 'Confirm Claim & Get OTP'}
+        {loading ? "Processing Claim..." : "Confirm Claim & Get OTP"}
       </Button>
     </form>
   );

@@ -1,21 +1,29 @@
-import React, { useState } from 'react';
-import { Input } from '../ui/Input';
-import { Select } from '../ui/Select';
-import { Textarea } from '../ui/Textarea';
-import { Button } from '../ui/Button';
-import { STORAGE_TYPES } from '../../utils/constants';
+import React, { useState } from "react";
+import { Input } from "../ui/Input";
+import { Select } from "../ui/Select";
+import { Textarea } from "../ui/Textarea";
+import { Button } from "../ui/Button";
+import { STORAGE_TYPES } from "../../utils/constants";
 
-export function ListingForm({ initialValues, onSubmit, submitButtonText = 'Run AI & Safety Check' }) {
+export function ListingForm({
+  initialValues,
+  onSubmit,
+  submitButtonText = "Run AI & Safety Check",
+}) {
   const [form, setForm] = useState({
-    item: initialValues?.item || '',
-    quantity: initialValues?.quantity || '30',
-    unit: initialValues?.unit || 'servings',
-    diet: initialValues?.diet || 'veg',
-    prepared_at: initialValues?.prepared_at ? initialValues.prepared_at.slice(0, 16) : new Date(Date.now() - 30 * 60 * 1000).toISOString().slice(0, 16),
-    storage: initialValues?.storage || 'room-temp',
-    pickup_by: initialValues?.pickup_by ? initialValues.pickup_by.slice(0, 16) : new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString().slice(0, 16),
-    address: initialValues?.address || 'Student Union Building, Room 102',
-    notes: initialValues?.notes || ''
+    item: initialValues?.item || "",
+    quantity: initialValues?.quantity || "30",
+    unit: initialValues?.unit || "servings",
+    diet: initialValues?.diet || "veg",
+    prepared_at: initialValues?.prepared_at
+      ? initialValues.prepared_at.slice(0, 16)
+      : new Date(Date.now() - 30 * 60 * 1000).toISOString().slice(0, 16),
+    storage: initialValues?.storage || "room_temperature",
+    pickup_by: initialValues?.pickup_by
+      ? initialValues.pickup_by.slice(0, 16)
+      : new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString().slice(0, 16),
+    address: initialValues?.address || "Student Union Building, Room 102",
+    notes: initialValues?.notes || "",
   });
 
   const handleChange = (e) => {
@@ -29,7 +37,7 @@ export function ListingForm({ initialValues, onSubmit, submitButtonText = 'Run A
     const payload = {
       ...form,
       prepared_at: new Date(form.prepared_at).toISOString(),
-      pickup_by: new Date(form.pickup_by).toISOString()
+      pickup_by: new Date(form.pickup_by).toISOString(),
     };
     onSubmit(payload);
   };
@@ -86,7 +94,9 @@ export function ListingForm({ initialValues, onSubmit, submitButtonText = 'Run A
           onChange={handleChange}
         >
           {STORAGE_TYPES.map((s) => (
-            <option key={s.value} value={s.value}>{s.label.split(' ')[0]}</option>
+            <option key={s.value} value={s.value}>
+              {s.label.split(" ")[0]}
+            </option>
           ))}
         </Select>
       </div>

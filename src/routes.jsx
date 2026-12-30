@@ -1,45 +1,41 @@
-import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
-import { RoleGuard } from './components/layout/RoleGuard';
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { RoleGuard } from "./components/layout/RoleGuard";
 
 // Shared Pages
-import { LandingPage } from './pages/shared/LandingPage';
-import { SignUpPage } from './pages/shared/SignUpPage';
-import { LogInPage } from './pages/shared/LogInPage';
-import { ProfilePage } from './pages/shared/ProfilePage';
+import { LandingPage } from "./pages/shared/LandingPage";
+import { ProfilePage } from "./pages/shared/ProfilePage";
 
 // Donor Pages
-import { DonorDashboardPage } from './pages/donor/DonorDashboardPage';
-import { NewListingPage } from './pages/donor/NewListingPage';
-import { AiReviewPage } from './pages/donor/AiReviewPage';
-import { DonorListingDetailPage } from './pages/donor/DonorListingDetailPage';
+import { DonorDashboardPage } from "./pages/donor/DonorDashboardPage";
+import { NewListingPage } from "./pages/donor/NewListingPage";
+import { AiReviewPage } from "./pages/donor/AiReviewPage";
+import { DonorListingDetailPage } from "./pages/donor/DonorListingDetailPage";
 
 // NGO Pages
-import { NgoFeedPage } from './pages/ngo/NgoFeedPage';
-import { NgoListingDetailPage } from './pages/ngo/NgoListingDetailPage';
-import { ClaimFormPage } from './pages/ngo/ClaimFormPage';
-import { MyClaimsPage } from './pages/ngo/MyClaimsPage';
-import { ReportFormPage } from './pages/ngo/ReportFormPage';
+import { NgoFeedPage } from "./pages/ngo/NgoFeedPage";
+import { NgoListingDetailPage } from "./pages/ngo/NgoListingDetailPage";
+import { ClaimFormPage } from "./pages/ngo/ClaimFormPage";
+import { MyClaimsPage } from "./pages/ngo/MyClaimsPage";
+import { ReportFormPage } from "./pages/ngo/ReportFormPage";
 
 // Admin Pages
-import { AdminNgoApprovalsPage } from './pages/admin/AdminNgoApprovalsPage';
-import { AdminReportsPage } from './pages/admin/AdminReportsPage';
-import { AdminSuspendedPage } from './pages/admin/AdminSuspendedPage';
+import { AdminNgoApprovalsPage } from "./pages/admin/AdminNgoApprovalsPage";
+import { AdminReportsPage } from "./pages/admin/AdminReportsPage";
+import { AdminSuspendedPage } from "./pages/admin/AdminSuspendedPage";
 
 export function AppRoutes() {
   return (
     <Routes>
       {/* Shared Routes */}
       <Route path="/" element={<LandingPage />} />
-      <Route path="/signup" element={<SignUpPage />} />
-      <Route path="/login" element={<LogInPage />} />
       <Route path="/profile" element={<ProfilePage />} />
 
-      {/* Donor Routes (F4, F5 - F9) */}
+      {/* Donor Routes */}
       <Route
         path="/donor/dashboard"
         element={
-          <RoleGuard allowedRoles={['donor']}>
+          <RoleGuard allowedRoles={["donor"]}>
             <DonorDashboardPage />
           </RoleGuard>
         }
@@ -47,7 +43,7 @@ export function AppRoutes() {
       <Route
         path="/donor/new"
         element={
-          <RoleGuard allowedRoles={['donor']}>
+          <RoleGuard allowedRoles={["donor"]}>
             <NewListingPage />
           </RoleGuard>
         }
@@ -55,7 +51,7 @@ export function AppRoutes() {
       <Route
         path="/donor/ai-review"
         element={
-          <RoleGuard allowedRoles={['donor']}>
+          <RoleGuard allowedRoles={["donor"]}>
             <AiReviewPage />
           </RoleGuard>
         }
@@ -63,17 +59,17 @@ export function AppRoutes() {
       <Route
         path="/donor/listing/:id"
         element={
-          <RoleGuard allowedRoles={['donor']}>
+          <RoleGuard allowedRoles={["donor"]}>
             <DonorListingDetailPage />
           </RoleGuard>
         }
       />
 
-      {/* NGO Routes (F10 - F16) */}
+      {/* NGO Routes */}
       <Route
         path="/ngo/feed"
         element={
-          <RoleGuard allowedRoles={['ngo']}>
+          <RoleGuard allowedRoles={["ngo"]}>
             <NgoFeedPage />
           </RoleGuard>
         }
@@ -81,7 +77,7 @@ export function AppRoutes() {
       <Route
         path="/ngo/listing/:id"
         element={
-          <RoleGuard allowedRoles={['ngo']}>
+          <RoleGuard allowedRoles={["ngo"]}>
             <NgoListingDetailPage />
           </RoleGuard>
         }
@@ -89,7 +85,7 @@ export function AppRoutes() {
       <Route
         path="/ngo/claim/:id"
         element={
-          <RoleGuard allowedRoles={['ngo']}>
+          <RoleGuard allowedRoles={["ngo"]}>
             <ClaimFormPage />
           </RoleGuard>
         }
@@ -97,7 +93,7 @@ export function AppRoutes() {
       <Route
         path="/ngo/claims"
         element={
-          <RoleGuard allowedRoles={['ngo']}>
+          <RoleGuard allowedRoles={["ngo"]}>
             <MyClaimsPage />
           </RoleGuard>
         }
@@ -105,17 +101,17 @@ export function AppRoutes() {
       <Route
         path="/ngo/report/:claimId"
         element={
-          <RoleGuard allowedRoles={['ngo']}>
+          <RoleGuard allowedRoles={["ngo"]}>
             <ReportFormPage />
           </RoleGuard>
         }
       />
 
-      {/* Admin Routes (F21 - F23) */}
+      {/* Admin Routes */}
       <Route
         path="/admin/approvals"
         element={
-          <RoleGuard allowedRoles={['admin']}>
+          <RoleGuard allowedRoles={["admin"]}>
             <AdminNgoApprovalsPage />
           </RoleGuard>
         }
@@ -123,7 +119,7 @@ export function AppRoutes() {
       <Route
         path="/admin/reports"
         element={
-          <RoleGuard allowedRoles={['admin']}>
+          <RoleGuard allowedRoles={["admin"]}>
             <AdminReportsPage />
           </RoleGuard>
         }
@@ -131,7 +127,7 @@ export function AppRoutes() {
       <Route
         path="/admin/suspended"
         element={
-          <RoleGuard allowedRoles={['admin']}>
+          <RoleGuard allowedRoles={["admin"]}>
             <AdminSuspendedPage />
           </RoleGuard>
         }
